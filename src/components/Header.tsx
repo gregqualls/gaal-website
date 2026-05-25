@@ -19,7 +19,7 @@ export default function Header() {
             gaal
           </span>
           <span className="rounded-full border border-[var(--line)] bg-[var(--surface-2)] px-2 py-0.5 text-[0.65rem] font-medium tracking-wide text-[var(--fg-muted)]">
-            v1.0
+            v0.3.0
           </span>
         </Link>
 

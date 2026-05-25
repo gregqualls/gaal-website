@@ -24,13 +24,13 @@ export const Route = createRootRoute({
       {
         name: 'description',
         content:
-          'gaal is an open-source CLI that keeps your AI coding agent skills, MCP servers, and repositories in sync across Claude Code, Cursor, Codex, and 14 other agents, from a single YAML file.',
+          'gaal is an open-source CLI that keeps your AI coding agent skills, content files, MCP servers, and repositories in sync across Claude Code, Cursor, Codex, and 17 other agents, from a single YAML file.',
       },
       { property: 'og:title', content: 'gaal · one YAML, every coding agent, every machine' },
       {
         property: 'og:description',
         content:
-          'Open-source CLI for solo developers. Sync AI agent skills, MCPs, and repos across 17 coding agents from one YAML.',
+          'Open-source CLI for solo developers. Sync AI agent skills, content, MCPs, and repos across 20 coding agents from one YAML.',
       },
       { property: 'og:type', content: 'website' },
       { name: 'theme-color', content: '#000000' },

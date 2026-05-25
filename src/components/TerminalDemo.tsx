@@ -44,7 +44,7 @@ const ACTS: Act[] = [
     caption: 'One install, one sync. Same setup, everywhere.',
     lines: [
       { id: 'a2-01', kind: 'cmd', text: 'curl -fsSL .../install.sh | sh' },
-      { id: 'a2-02', kind: 'ok', text: '✓ gaal v1.0.0 installed' },
+      { id: 'a2-02', kind: 'ok', text: '✓ gaal v0.3.0 installed' },
       { id: 'a2-03', kind: 'blank' },
       { id: 'a2-04', kind: 'cmd', text: 'git clone <dotfiles> && cd dotfiles' },
       { id: 'a2-05', kind: 'cmd', text: 'gaal sync' },
