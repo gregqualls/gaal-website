@@ -12,7 +12,9 @@ const AGENTS: Array<string> = [
   'Cursor',
   'Codex',
   'GitHub Copilot',
+  'Augment',
   'Amp',
+  'Antigravity',
   'Cline',
   'Roo',
   'Continue',
@@ -25,6 +27,7 @@ const AGENTS: Array<string> = [
   'Trae',
   'Warp',
   'Windsurf',
+  'Zencoder',
 ]
 
 function HomePage() {
@@ -65,7 +68,7 @@ function Hero() {
         />
 
         <p className="eyebrow mb-6 rise-in">
-          Governed Agent Access Layer · v1.0
+          Governed Agent Access Layer · v0.3.0
         </p>
 
         <h1
@@ -83,9 +86,9 @@ function Hero() {
           Stop copy-pasting <code>CLAUDE.md</code> into{' '}
            every project, re-registering MCP servers in every
           agent's JSON, and hoping your laptop and your desktop stay in sync.{' '}
-          <span className="text-[var(--fg)]">gaal</span> keeps your skills, MCPs, and
-          repos in one file, then applies them to Claude Code, Cursor, Codex,
-          and 14 other agents with one command.
+          <span className="text-[var(--fg)]">gaal</span> keeps your skills,
+          content files, MCPs, and repos in one file, then applies them to
+          Claude Code, Cursor, Codex, and 17 other agents with one command.
         </p>
 
         <div
@@ -329,15 +332,15 @@ function HowItWorks() {
       <div className="page-wrap">
         <p className="eyebrow mb-6">How it works</p>
         <h2 className="display mb-10 max-w-4xl">
-          One file. Three resources. Every{' '}
+          One file. Five moving parts. Every{' '}
           <span className="accent-word">agent</span>.
         </h2>
 
         <div className="grid gap-8 lg:grid-cols-5">
           <div className="min-w-0 lg:col-span-3">
             <p className="lead mb-6">
-              gaal reads a single <code>gaal.yaml</code>. It declares three
-              things:
+              gaal reads a single <code>gaal.yaml</code>. It declares the
+              pieces your agents need:
             </p>
             <YamlBlock />
           </div>
@@ -356,7 +359,17 @@ function HowItWorks() {
             <SequenceItem
               n={3}
               title="MCP servers"
-              body="Upserted into each agent's native JSON. Non-destructive. Your own entries are preserved."
+              body="Upserted into each agent's native config. Non-destructive. Your own entries are preserved."
+            />
+            <SequenceItem
+              n={4}
+              title="Content"
+              body="Plain files and directories copied where agents expect them: instructions, rules, commands, hooks, and settings."
+            />
+            <SequenceItem
+              n={5}
+              title="Sync hooks"
+              body="Local commands run before and after sync, with planned resource lists exposed in the environment."
             />
 
             <div className="card mt-2">
@@ -380,7 +393,7 @@ function HowItWorks() {
           and writes it to the right place:{' '}
           <code>CLAUDE.md</code> and <code>.claude/skills/</code> for Claude
           Code, <code>.cursor/rules/</code> for Cursor, <code>AGENTS.md</code>{' '}
-          for Codex, the right JSON for MCPs. Commit <code>gaal.yaml</code> to
+          for Codex, the right config file for MCPs. Commit <code>gaal.yaml</code> to
           a dotfiles repo. On your next machine,{' '}
           <code>gaal sync</code> makes it identical.
         </p>
@@ -429,14 +442,21 @@ function YamlBlock() {
           {'\n'}
           <span className="yml-key">repositories</span>
           <span className="yml-punct">:</span>
-          {'\n  - '}
-          <span className="yml-key">source</span>
-          <span className="yml-punct">:</span>{' '}
-          <span className="yml-str">github.com/getgaal/gaal</span>
+          {'\n  '}
+          <span className="yml-key">src/gaal</span>
+          <span className="yml-punct">:</span>
           {'\n    '}
-          <span className="yml-key">path</span>
+          <span className="yml-key">type</span>
           <span className="yml-punct">:</span>{' '}
-          <span className="yml-str">~/code/gaal</span>
+          <span className="yml-str">git</span>
+          {'\n    '}
+          <span className="yml-key">url</span>
+          <span className="yml-punct">:</span>{' '}
+          <span className="yml-str">https://github.com/getgaal/gaal.git</span>
+          {'\n    '}
+          <span className="yml-key">version</span>
+          <span className="yml-punct">:</span>{' '}
+          <span className="yml-str">v0.3.0</span>
           {'\n\n'}
           <span className="yml-comment"># 2. AI agent skills</span>
           {'\n'}
@@ -445,7 +465,7 @@ function YamlBlock() {
           {'\n  - '}
           <span className="yml-key">source</span>
           <span className="yml-punct">:</span>{' '}
-          <span className="yml-str">github.com/obra/superpowers</span>
+          <span className="yml-str">obra/superpowers</span>
           {'\n    '}
           <span className="yml-comment">
             # auto-detect every installed agent
@@ -463,31 +483,36 @@ function YamlBlock() {
           <span className="yml-punct">:</span>{' '}
           <span className="yml-bool">true</span>
           {'\n\n'}
-          <span className="yml-comment"># 3. MCP servers</span>
+          <span className="yml-comment"># 3. files agents read directly</span>
+          {'\n'}
+          <span className="yml-key">content</span>
+          <span className="yml-punct">:</span>
+          {'\n  - '}
+          <span className="yml-key">source</span>
+          <span className="yml-punct">:</span>{' '}
+          <span className="yml-str">./agent-files</span>
+          {'\n    '}
+          <span className="yml-key">agents</span>
+          <span className="yml-punct">:</span>{' '}
+          <span className="yml-punct">[</span>
+          <span className="yml-str">"claude-code"</span>
+          <span className="yml-punct">]</span>
+          {'\n    '}
+          <span className="yml-key">paths</span>
+          <span className="yml-punct">:</span>
+          {'\n      '}
+          <span className="yml-key">AGENTS.md</span>
+          <span className="yml-punct">:</span>{' '}
+          <span className="yml-str">CLAUDE.md</span>
+          {'\n\n'}
+          <span className="yml-comment"># 4. MCP servers</span>
           {'\n'}
           <span className="yml-key">mcps</span>
           <span className="yml-punct">:</span>
           {'\n  - '}
-          <span className="yml-key">inline</span>
-          <span className="yml-punct">:</span>
-          {'\n      '}
-          <span className="yml-key">mcpServers</span>
-          <span className="yml-punct">:</span>
-          {'\n        '}
-          <span className="yml-key">context7</span>
-          <span className="yml-punct">:</span>
-          {'\n          '}
-          <span className="yml-key">command</span>
+          <span className="yml-key">name</span>
           <span className="yml-punct">:</span>{' '}
-          <span className="yml-str">npx</span>
-          {'\n          '}
-          <span className="yml-key">args</span>
-          <span className="yml-punct">:</span>{' '}
-          <span className="yml-punct">[</span>
-          <span className="yml-str">"-y"</span>
-          <span className="yml-punct">, </span>
-          <span className="yml-str">"@upstash/context7-mcp"</span>
-          <span className="yml-punct">]</span>
+          <span className="yml-str">context7</span>
           {'\n    '}
           <span className="yml-key">agents</span>
           <span className="yml-punct">:</span>{' '}
@@ -497,6 +522,47 @@ function YamlBlock() {
           <span className="yml-str">"cursor"</span>
           <span className="yml-punct">, </span>
           <span className="yml-str">"codex"</span>
+          <span className="yml-punct">]</span>
+          {'\n    '}
+          <span className="yml-key">global</span>
+          <span className="yml-punct">:</span>{' '}
+          <span className="yml-bool">true</span>
+          {'\n    '}
+          <span className="yml-key">inline</span>
+          <span className="yml-punct">:</span>
+          {'\n      '}
+          <span className="yml-key">command</span>
+          <span className="yml-punct">:</span>{' '}
+          <span className="yml-str">npx</span>
+          {'\n      '}
+          <span className="yml-key">args</span>
+          <span className="yml-punct">:</span>{' '}
+          <span className="yml-punct">[</span>
+          <span className="yml-str">"-y"</span>
+          <span className="yml-punct">, </span>
+          <span className="yml-str">"@upstash/context7-mcp"</span>
+          <span className="yml-punct">]</span>
+          {'\n\n'}
+          <span className="yml-comment"># 5. commands around sync</span>
+          {'\n'}
+          <span className="yml-key">hooks</span>
+          <span className="yml-punct">:</span>
+          {'\n  '}
+          <span className="yml-key">post-sync</span>
+          <span className="yml-punct">:</span>
+          {'\n    - '}
+          <span className="yml-key">command</span>
+          <span className="yml-punct">:</span>{' '}
+          <span className="yml-str">git</span>
+          {'\n      '}
+          <span className="yml-key">args</span>
+          <span className="yml-punct">:</span>{' '}
+          <span className="yml-punct">[</span>
+          <span className="yml-str">"-C"</span>
+          <span className="yml-punct">, </span>
+          <span className="yml-str">"~/docs"</span>
+          <span className="yml-punct">, </span>
+          <span className="yml-str">"pull"</span>
           <span className="yml-punct">]</span>
         </code>
       </pre>
@@ -613,43 +679,41 @@ function InstallSection() {
               className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]"
               style={{ boxShadow: '0 0 8px rgba(222,255,154,0.6)' }}
             />
-            Coming in v1.1
+            New in v0.3.0
           </span>
         </div>
         <h2 className="display mb-6 max-w-4xl">
-          Install any skill with{' '}
-          <span className="accent-word">one command</span>.
+          Sync more than skills and MCPs with{' '}
+          <span className="accent-word">one YAML</span>.
         </h2>
         <p className="lead mb-12 max-w-2xl">
-          <code>gaal install</code> adds skills without ever opening{' '}
-          <code>gaal.yaml</code>. Point it at any GitHub repo, or pick a skill
-          from <code>skills.sh</code>, gaal's community registry. gaal resolves
-          the source, updates your YAML, and syncs every agent listed in your
-          config.
+          v0.3.0 adds generic content sync, skill subdirectories, native HTTP
+          MCP headers, sync hooks, and stricter repository safety checks. The
+          surface is still one file and one command: edit <code>gaal.yaml</code>,
+          then run <code>gaal sync</code>.
         </p>
 
         <div className="grid gap-6 lg:grid-cols-3">
           <InstallCard
             label="From GitHub"
-            command="gaal install obra/superpowers"
-            note="Any owner/repo. Full URLs and SSH paths accepted."
+            command="source: obra/superpowers"
+            note="Skills still come from GitHub shorthand, full URLs, SSH paths, or local directories."
           />
           <InstallCard
-            label="From skills.sh"
-            command="gaal install effective-testing"
-            note="Curated community skills. Signed, reviewed, discoverable."
+            label="Content sync"
+            command="content: ./agent-files"
+            note="Copy AGENTS.md, rules, commands, hooks, and settings into each agent's expected path."
           />
           <InstallCard
-            label="Pin a version"
-            command="gaal install obra/superpowers@v2.1.0"
-            note="Tag, branch, or commit. Reproducible installs everywhere."
+            label="Sync hooks"
+            command="hooks: post-sync"
+            note="Run local commands around sync with planned resources exposed in the environment."
           />
         </div>
 
         <p className="mt-10 max-w-2xl text-sm text-[var(--fg-muted)]">
-          Shipping in gaal v1.1. Today, declare skills directly in{' '}
-          <code>gaal.yaml</code>. The <code>source:</code> field already accepts
-          the same paths.
+          Repository sync is stricter too: gaal now refuses non-empty clone
+          destinations and reports remote URL mismatches instead of guessing.
         </p>
       </div>
     </section>
@@ -671,9 +735,6 @@ function InstallCard({
         {label}
       </p>
       <div className="rounded-xl border border-[var(--line)] bg-[var(--surface-0)] px-4 py-3 font-mono text-[0.82rem] text-[var(--fg)]">
-        <span className="term-prompt mr-2 select-none" aria-hidden="true">
-          $
-        </span>
         {command}
       </div>
       <p className="text-sm text-[var(--fg-muted)]">{note}</p>
@@ -720,7 +781,7 @@ function Coverage() {
       <div className="page-wrap">
         <p className="eyebrow mb-6">Coverage</p>
         <h2 className="display mb-6 max-w-4xl">
-          17 coding agents.{' '}
+          20 coding agents.{' '}
           <span className="accent-word">Auto-detected</span>.
         </h2>
         <p className="lead mb-10 max-w-2xl">
@@ -752,7 +813,17 @@ function Coverage() {
           <ResourceTile
             n="3"
             title="MCP servers"
-            body="Upsert entries into each agent's native JSON. Non-destructive. Your own entries are preserved."
+            body="Upsert entries into each agent's native config. Non-destructive. Your own entries are preserved."
+          />
+          <ResourceTile
+            n="4"
+            title="Content"
+            body="Copy instruction files, rules, commands, and settings into workspace or agent roots."
+          />
+          <ResourceTile
+            n="5"
+            title="Hooks"
+            body="Run local commands before and after sync without putting shell logic inside gaal."
           />
         </div>
       </div>
@@ -797,7 +868,7 @@ function TrustRow() {
       body: 'Go. No runtime deps. No account. No server.',
     },
     {
-      label: '17+ agents',
+      label: '20+ agents',
       body: 'Auto-detected. Extensible via ~/.config/gaal/agents.yaml.',
     },
     {
